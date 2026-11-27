@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f7f5" />
+    <meta
+      name="description"
+      content="A calm, organized home for the ideas and plans you want to put into action."
+    />
+    <title>Playbook — Your ideas, in motion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="Playbook home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M7 8.5c0-1.1.9-2 2-2h14c1.1 0 2 .9 2 2v15c0 1.1-.9 2-2 2H9c-1.1 0-2-.9-2-2v-15Z" stroke="currentColor" stroke-width="2" />
+              <path d="M12 12h8M12 16h8M12 20h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path d="M10 6.5v19" stroke="currentColor" stroke-width="2" />
+            </svg>
+          </span>
+          <span>playbook<span class="brand-period">.</span></span>
+        </a>
+
+        <button class="new-playbook-button" id="new-playbook-button" type="button">
+          <span aria-hidden="true">＋</span> New playbook
+          <span class="shortcut">N</span>
+        </button>
+
+        <div class="nav-group">
+          <p class="nav-label">WORKSPACE</p>
+          <button class="nav-item is-active" data-filter="all" type="button">
+            <span class="nav-icon" aria-hidden="true">▦</span> All playbooks
+            <span class="nav-count" id="all-count">0</span>
+          </button>
+          <button class="nav-item" data-filter="in-progress" type="button">
+            <span class="nav-icon nav-icon-progress" aria-hidden="true">◷</span> In progress
+          </button>
+          <button class="nav-item" data-filter="completed" type="button">
+            <span class="nav-icon nav-icon-complete" aria-hidden="true">✓</span> Completed
+          </button>
+        </div>
+
+        <div class="sidebar-note">
+          <span class="note-sparkle" aria-hidden="true">✳</span>
+          <p class="note-title">A little at a time.</p>
+          <p class="note-copy">Big things start with a good plan. Keep yours close.</p>
+        </div>
+
+        <div class="sidebar-bottom">
+          <span class="local-indicator" aria-hidden="true"></span>
+          <span>Saved on this device</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-slash">/</span><strong>My playbooks</strong></div>
+          <div class="topbar-actions">
+            <button class="icon-button search-shortcut" id="focus-search-button" type="button" aria-label="Search playbooks">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4 4" /></svg>
+              <span>Search</span><kbd>⌘ K</kbd>
+            </button>
+            <span class="topbar-divider" aria-hidden="true"></span>
+            <button class="avatar-button" id="account-button" type="button" aria-label="Sign in or create an account">
+              <span class="avatar-initials">JD</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+            </button>
+          </div>
+        </header>
+
+        <section class="content-wrap">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL WORKSPACE</p>
+              <h1>Your ideas, <span>in motion.</span></h1>
+              <p class="page-description">A home for the plans, projects, and little things you want to make happen.</p>
+            </div>
+            <button class="primary-button hero-create" id="hero-create-button" type="button">
+              <span aria-hidden="true">＋</span> Create a playbook
+            </button>
+          </div>
+
+          <div class="toolbar">
+            <div class="section-heading">
+              <h2 id="list-heading">All playbooks</h2>
+              <span class="heading-count" id="visible-count">0</span>
+            </div>
+            <label class="search-field">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4 4" /></svg>
+              <input id="search-input" type="search" placeholder="Find a playbook..." aria-label="Search playbooks" />
+              <kbd>/</kbd>
+            </label>
+          </div>
+
+          <div class="playbook-grid" id="playbook-grid" aria-live="polite"></div>
+          <div class="empty-state" id="empty-state" hidden>
+            <span class="empty-icon" aria-hidden="true">✳</span>
+            <h3 id="empty-title">Your next big thing starts here.</h3>
+            <p id="empty-copy">Give an idea a home. Create your first playbook and start making it happen.</p>
+            <button class="primary-button" id="empty-create-button" type="button">Create a playbook <span aria-hidden="true">→</span></button>
+          </div>
+
+          <footer class="content-footer">
+            <span><span class="footer-sparkle" aria-hidden="true">✳</span> Made for the things that matter.</span>
+            <span>Take it one step at a time.</span>
+          </footer>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="app-dialog" id="playbook-dialog" aria-labelledby="playbook-dialog-title">
+      <form class="dialog-form" id="playbook-form">
+        <div class="dialog-header">
+          <div>
+            <p class="dialog-eyebrow">YOUR WORKSPACE</p>
+            <h2 id="playbook-dialog-title">Create a playbook</h2>
+          </div>
+          <button class="dialog-close" type="button" data-close="playbook-dialog" aria-label="Close dialog">×</button>
+        </div>
+        <input id="playbook-id" type="hidden" />
+        <label class="form-label" for="playbook-title">Name your playbook</label>
+        <input class="form-input" id="playbook-title" name="title" type="text" maxlength="80" placeholder="e.g. Launch my side project" required />
+        <label class="form-label" for="playbook-description">What’s it about?</label>
+        <textarea class="form-input form-textarea" id="playbook-description" name="description" rows="3" maxlength="280" placeholder="A few words to remind you what you’re working towards..."></textarea>
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label" for="playbook-status">Status</label>
+            <select class="form-input form-select" id="playbook-status" name="status">
+              <option value="in-progress">In progress</option>
+              <option value="planned">Planned</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="playbook-category">Category</label>
+            <select class="form-input form-select" id="playbook-category" name="category">
+              <option value="Personal">Personal</option>
+              <option value="Work">Work</option>
+              <option value="Learning">Learning</option>
+              <option value="Wellbeing">Wellbeing</option>
+            </select>
+          </div>
+        </div>
+        <p class="form-error" id="playbook-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button class="text-button delete-button" id="delete-playbook-button" type="button" hidden>Delete playbook</button>
+          <span class="actions-spacer"></span>
+          <button class="secondary-button" type="button" data-close="playbook-dialog">Cancel</button>
+          <button class="primary-button" id="save-playbook-button" type="submit">Create playbook <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="app-dialog auth-dialog" id="auth-dialog" aria-labelledby="auth-dialog-title">
+      <form class="dialog-form" id="auth-form">
+        <div class="dialog-header">
+          <div class="auth-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 8.5c0-1.1.9-2 2-2h14c1.1 0 2 .9 2 2v15c0 1.1-.9 2-2 2H9c-1.1 0-2-.9-2-2v-15Z" stroke="currentColor" stroke-width="2" /><path d="M12 12h8M12 16h8M12 20h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path d="M10 6.5v19" stroke="currentColor" stroke-width="2" /></svg></span><span>playbook<span class="brand-period">.</span></span></div>
+          <button class="dialog-close" type="button" data-close="auth-dialog" aria-label="Close dialog">×</button>
+        </div>
+        <p class="dialog-eyebrow" id="auth-eyebrow">WELCOME BACK</p>
+        <h2 id="auth-dialog-title">Good to have you back.</h2>
+        <p class="auth-description" id="auth-description">Sign in to pick up where you left off.</p>
+        <label class="form-label" for="auth-email">Email address</label>
+        <input class="form-input" id="auth-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+        <div id="password-field">
+          <label class="form-label" for="auth-password">Password</label>
+          <input class="form-input" id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" minlength="8" />
+        </div>
+        <p class="form-error" id="auth-message" role="status" hidden></p>
+        <button class="primary-button auth-submit" id="auth-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+        <button class="auth-link forgot-link" id="forgot-password-button" type="button">Forgot your password?</button>
+        <p class="auth-switch" id="auth-switch-copy">New to Playbook? <button class="auth-link" id="auth-switch-button" type="button">Create an account</button></p>
+        <p class="auth-note">Your playbooks are saved locally on this device. Account sign-in and email delivery need a connected authentication service.</p>
+      </form>
+    </dialog>
+  </body>
+</html>
